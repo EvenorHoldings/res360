@@ -14,7 +14,7 @@ import { ListingSubmitForm } from '@/components/ListingSubmitForm';
 import { PrideIcon, PawIcon, AccessIcon } from '@/components/FeatureIcons';
 import type { ComponentType } from 'react';
 
-export const Route = createFileRoute('/')({ head: () => ({ ...pageHead('Res360 | Student Accommodation in South Africa', 'Find safe, affordable, inclusive student accommodation across all nine South African provinces.', '/'), scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Res360', url: 'https://res360.org', logo: 'https://res360.org/og-image.png', parentOrganization: { '@type': 'Organization', name: 'Evenor Holdings', url: 'https://www.evenor.org' } }) }] }), component: Index });
+export const Route = createFileRoute('/')({ head: () => ({ ...pageHead('Res360 | Student Accommodation in South Africa', 'Find safe, affordable, inclusive student accommodation across all nine South African provinces.', '/'), scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Res360', url: 'https://www.res360.org', logo: 'https://www.res360.org/og-image.png', parentOrganization: { '@type': 'Organization', name: 'Evenor Holdings', url: 'https://www.evenor.org' } }) }] }), component: Index });
 type FilterKey = 'lgbtq' | 'pet' | 'accessible';
 const FILTERS: {id:FilterKey;icon:ComponentType;label:string;column:'lgbtq_friendly'|'pet_friendly'|'accessible'}[] = [
  {id:'lgbtq',icon:PrideIcon,label:'LGBTQ+ Friendly',column:'lgbtq_friendly'},

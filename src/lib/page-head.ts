@@ -1,6 +1,6 @@
 export function pageHead(title: string, description: string, path: string) {
-  const url = `https://res360.org${path}`;
-  const image = 'https://res360.org/og-image.png';
+  const url = `https://www.res360.org${path}`;
+  const image = 'https://www.res360.org/og-image.png';
   return { meta: [
     { title }, { name: 'description', content: description },
     { property: 'og:title', content: title }, { property: 'og:description', content: description },

@@ -21,18 +21,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/:path(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.res360.org"
-        }
-      ],
-      "destination": "https://res360.org/:path",
-      "permanent": true
-    }
   ]
 }

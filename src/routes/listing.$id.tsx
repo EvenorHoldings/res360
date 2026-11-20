@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { ConcernForm } from '@/components/assurance/StudentSafety';
 import { useEffect, useState, type FormEvent } from 'react';
 import { z } from 'zod';
 import { AssuranceDetail } from '@/components/assurance/AssuranceDetail';
@@ -55,6 +56,7 @@ function ListingPage() {
               <p className="mt-1 text-xs">{sourceLine(listing)}</p>
               <OwnerConfirm listing={listing} onDone={l=>setListing(l)}/>
               {listing.deposit_zar != null && <p className="text-sm">Deposit {zar.format(listing.deposit_zar)}</p>}
+              {listing.room_type && <p className="text-sm capitalize">Room type: {listing.room_type}</p>}
               {listing.available_from && <p className="text-sm">Available from {new Date(listing.available_from).toLocaleDateString('en-ZA')}</p>}
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 {listing.is_demo && <span className="rounded-full border border-brand-gold px-2 py-1 font-semibold text-brand-gold">Demo</span>}
@@ -73,7 +75,9 @@ function ListingPage() {
                 <label className="block text-sm">Preferred move-in<input name="preferred_move_in" type="date" className="mt-1 min-h-11 w-full rounded-md bg-photo-foreground px-3 text-photo-ink" /></label>
                 <Button type="submit" className="rounded-full bg-photo-action text-photo-ink hover:bg-photo-action/90">Send request</Button>
                 <p role="status" className="text-sm">{msg} {msg.startsWith('Please sign in') && <Link to="/login" className="underline">Sign in</Link>}</p>
+                <p className="text-xs">Your message and account name are shared with this provider so they can reply. See our <Link to="/privacy" className="underline">Privacy Policy</Link>. Never pay before viewing and verifying the provider.</p>
               </form>
+              <details className="mt-6 border-t border-photo-line pt-4"><summary className="cursor-pointer font-semibold">Report Listing</summary><p className="mt-2 text-sm">Fake accommodation, wrong price, unavailable, suspicious payment request, misleading photos or unresponsive provider. Reports are private and go to the Res360 team.</p><ConcernForm listingId={listing.id}/></details>
             </article>
             <RentCalculator initialRent={listing.monthly_rent} />
           </div>

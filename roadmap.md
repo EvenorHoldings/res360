@@ -40,3 +40,12 @@
 - [ ] Information Officer name/email: waits on owner to supply
 - [ ] Auth redirect list for res360.org / www: owner must add in auth settings; www→apex redirect added for Vercel
 - [ ] Step 2 (Microsoft sign-in, email domain features), steps 3–6
+
+## Compliance brief (Nov 2026)
+- [x] P1 company disclosure, contacts, footer
+- [x] P2 How it works, Disclaimer, Terms (draft for legal review), Privacy, Safety Centre
+- [x] P3 listing declaration/consent + deposit, room type, rooms, availability, amenities
+- [x] P4 Report Listing on every listing
+- [ ] P3 eight-status approval workflow + admin action log (needs approval of status change)
+- [ ] P4 four granular verification labels (needs new recorded checks)
+- [ ] Landlord name/phone on submission; email routing to hello@res360.org (needs email domain)

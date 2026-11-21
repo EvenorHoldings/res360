@@ -32,3 +32,6 @@
 - Footer staff/host links use the my_staff_flags() caller-only RPC for visibility only; protected routes and RLS still enforce access.
 - Signup role/consent choices travel in auth metadata and are applied by handle_new_user (role limited to student or landlord); this works with email confirmation where no session exists at signup.
 - The pending-listing form lives in ListingSubmitForm and is shared by the home page and /list; this keeps one validated submission path.
+
+- Keep eight-state listing review in the additive approval_status field synchronized with legacy publication status via protected workflow functions; this preserves deployed search/import compatibility while preventing owner publication bypasses.
+- Record granular listing-check timestamps only through MFA administrator review or owner availability confirmation, invalidate detail/availability checks on material edits, and store private reasons in audit_log; this keeps public labels factual without exposing documents.

@@ -46,6 +46,6 @@
 - [x] P2 How it works, Disclaimer, Terms (draft for legal review), Privacy, Safety Centre
 - [x] P3 listing declaration/consent + deposit, room type, rooms, availability, amenities
 - [x] P4 Report Listing on every listing
-- [ ] P3 eight-status approval workflow + admin action log (needs approval of status change)
-- [ ] P4 four granular verification labels (needs new recorded checks)
+- [ ] P3 eight-status approval workflow + admin action log (approved; implementing)
+- [ ] P4 four granular verification labels (approved; implementing recorded checks)
 - [ ] Landlord name/phone on submission; email routing to hello@res360.org (needs email domain)

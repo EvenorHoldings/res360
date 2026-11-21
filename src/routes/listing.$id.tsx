@@ -1,3 +1,4 @@
+import { ListingCheckLabels } from '@/components/ListingCheckLabels';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ConcernForm } from '@/components/assurance/StudentSafety';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -54,6 +55,7 @@ function ListingPage() {
               <p className="mt-1">{[listing.suburb, listing.location, listing.province].filter(Boolean).join(', ')}</p>
               {listing.price_on_request?<p className="mt-3 text-lg font-semibold">{PRICE_ON_REQUEST}{listing.source_url&&<> · <a href={listing.source_url} target="_blank" rel="noopener noreferrer" className="underline">Provider page</a></>}</p>:<p className="mt-3 text-2xl font-bold">{zar.format(listing.monthly_rent)} <span className="text-base font-normal">/ month</span></p>}
               <p className="mt-1 text-xs">{sourceLine(listing)}</p>
+              <ListingCheckLabels listing={listing}/>
               <OwnerConfirm listing={listing} onDone={l=>setListing(l)}/>
               {listing.deposit_zar != null && <p className="text-sm">Deposit {zar.format(listing.deposit_zar)}</p>}
               {listing.room_type && <p className="text-sm capitalize">Room type: {listing.room_type}</p>}

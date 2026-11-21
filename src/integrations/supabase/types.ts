@@ -1095,7 +1095,10 @@ export type Database = {
         Row: {
           accessible: boolean
           amenities: string[]
+          approval_status: string
           assurance_state: string
+          authority_reviewed_at: string | null
+          availability_confirmed_at: string | null
           available_from: string | null
           beds: number
           campus_id: string | null
@@ -1105,9 +1108,11 @@ export type Database = {
           created_at: string
           deposit_zar: number | null
           description: string
+          details_reviewed_at: string | null
           distance_km: number | null
           distance_to_campus_km: number | null
           id: string
+          identity_checked_at: string | null
           image_urls: string[]
           institution: string | null
           institution_location_id: string | null
@@ -1148,7 +1153,10 @@ export type Database = {
         Insert: {
           accessible?: boolean
           amenities?: string[]
+          approval_status?: string
           assurance_state?: string
+          authority_reviewed_at?: string | null
+          availability_confirmed_at?: string | null
           available_from?: string | null
           beds?: number
           campus_id?: string | null
@@ -1158,9 +1166,11 @@ export type Database = {
           created_at?: string
           deposit_zar?: number | null
           description: string
+          details_reviewed_at?: string | null
           distance_km?: number | null
           distance_to_campus_km?: number | null
           id?: string
+          identity_checked_at?: string | null
           image_urls?: string[]
           institution?: string | null
           institution_location_id?: string | null
@@ -1201,7 +1211,10 @@ export type Database = {
         Update: {
           accessible?: boolean
           amenities?: string[]
+          approval_status?: string
           assurance_state?: string
+          authority_reviewed_at?: string | null
+          availability_confirmed_at?: string | null
           available_from?: string | null
           beds?: number
           campus_id?: string | null
@@ -1211,9 +1224,11 @@ export type Database = {
           created_at?: string
           deposit_zar?: number | null
           description?: string
+          details_reviewed_at?: string | null
           distance_km?: number | null
           distance_to_campus_km?: number | null
           id?: string
+          identity_checked_at?: string | null
           image_urls?: string[]
           institution?: string | null
           institution_location_id?: string | null
@@ -2107,6 +2122,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_record_listing_check: {
+        Args: {
+          _check: string
+          _completed: boolean
+          _listing: string
+          _reason: string
+        }
+        Returns: undefined
+      }
+      admin_review_listing: {
+        Args: { _listing: string; _reason: string; _status: string }
+        Returns: undefined
+      }
       become_landlord: { Args: { _business_name: string }; Returns: string }
       claim_safety_case: { Args: { _case: string }; Returns: undefined }
       confirm_listing_available: {
@@ -2148,6 +2176,14 @@ export type Database = {
           next_review_at: string
           open_public_actions: number
           verifications: Json
+        }[]
+      }
+      listing_review_feedback: {
+        Args: { _listing: string }
+        Returns: {
+          decision: string
+          reason: string
+          recorded_at: string
         }[]
       }
       my_staff_flags: { Args: never; Returns: Json }
@@ -2206,7 +2242,10 @@ export type Database = {
         Returns: {
           accessible: boolean
           amenities: string[]
+          approval_status: string
           assurance_state: string
+          authority_reviewed_at: string | null
+          availability_confirmed_at: string | null
           available_from: string | null
           beds: number
           campus_id: string | null
@@ -2216,9 +2255,11 @@ export type Database = {
           created_at: string
           deposit_zar: number | null
           description: string
+          details_reviewed_at: string | null
           distance_km: number | null
           distance_to_campus_km: number | null
           id: string
+          identity_checked_at: string | null
           image_urls: string[]
           institution: string | null
           institution_location_id: string | null
@@ -2274,7 +2315,10 @@ export type Database = {
         Returns: {
           accessible: boolean
           amenities: string[]
+          approval_status: string
           assurance_state: string
+          authority_reviewed_at: string | null
+          availability_confirmed_at: string | null
           available_from: string | null
           beds: number
           campus_id: string | null
@@ -2284,9 +2328,11 @@ export type Database = {
           created_at: string
           deposit_zar: number | null
           description: string
+          details_reviewed_at: string | null
           distance_km: number | null
           distance_to_campus_km: number | null
           id: string
+          identity_checked_at: string | null
           image_urls: string[]
           institution: string | null
           institution_location_id: string | null
@@ -2332,6 +2378,10 @@ export type Database = {
         }
       }
       show_demo_listings: { Args: never; Returns: boolean }
+      submit_listing_for_review: {
+        Args: { _listing: string }
+        Returns: undefined
+      }
       support_retention: { Args: never; Returns: undefined }
       update_safety_case: {
         Args: { _case: string; _note: string; _status: string }

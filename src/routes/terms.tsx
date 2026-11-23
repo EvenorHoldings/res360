@@ -2,13 +2,19 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { PageBody } from '@/components/SiteFrame';
 import { pageHead } from '@/lib/page-head';
 import { COMPANY, SUPPORT } from '@/data/company';
+import { usePublicSettings, formatLegalDate } from '@/hooks/use-public-settings';
 
 const S = ({ t, children }: { t: string; children: React.ReactNode }) => <section className="space-y-2"><h2 className="text-xl font-bold">{t}</h2>{children}</section>;
 
 export const Route = createFileRoute('/terms')({
   head: () => pageHead('Terms & Conditions | Res360', 'Terms and conditions for using the Res360 student accommodation platform.', '/terms'),
-  component: () => <PageBody title="Terms & Conditions">
-    <p className="rounded-md border border-border bg-muted p-3 text-sm">Draft — pending legal review before final publication.</p>
+  component: Terms,
+});
+
+function Terms() {
+  const st = usePublicSettings();
+  return <PageBody title="Terms & Conditions">
+    <p className="text-sm text-muted-foreground">Last updated {formatLegalDate(st.legal_last_updated) || '23 November 2026'}</p>
     <S t="1. Who we are"><p>Res360 is a trading brand of {COMPANY.legalName} (CIPC {COMPANY.cipc}), {COMPANY.address}. "We" and "Res360" refer to {COMPANY.legalName} operating the Res360 platform.</p></S>
     <S t="2. Platform purpose and permitted use"><p>Res360 is a discovery and advertising platform that helps students find accommodation and helps providers advertise it. You may use it only for lawful, personal accommodation search or genuine advertising of accommodation you are entitled to offer.</p></S>
     <S t="3. Student responsibilities"><p>Verify prices, availability, property condition and the provider's identity and authority before paying or signing. View the property where possible, ask for a written rental agreement, and never pay a person you cannot verify.</p></S>
@@ -21,5 +27,6 @@ export const Route = createFileRoute('/terms')({
     <S t="10. Intellectual property"><p>The Res360 name, design and software belong to {COMPANY.legalName}. Providers grant us a licence to display the content and photos they submit for the purpose of operating the platform, and confirm they have the right to do so.</p></S>
     <S t="11. Disputes"><p>Disputes about a rental belong between the student and provider; the Rental Housing Tribunal in your province may assist. For complaints about the platform, contact <a className="underline" href={`mailto:${SUPPORT.email}`}>{SUPPORT.email}</a> and we will try to resolve them promptly.</p></S>
     <S t="12. Governing law"><p>These terms are governed by the laws of the Republic of South Africa. Personal information is handled under our <Link to="/privacy" className="underline">Privacy Policy</Link>.</p></S>
-  </PageBody>,
-});
+    {(st.office_bearers || st.legal_service_address) && <S t="13. Company details">{st.office_bearers && <p>Office bearers: {st.office_bearers}</p>}{st.legal_service_address && <p>Address for legal service: {st.legal_service_address}</p>}</S>}
+  </PageBody>;
+}

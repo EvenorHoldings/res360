@@ -2,8 +2,8 @@ import type { Listing } from '@/lib/listings';
 type Facts = Pick<Listing,'is_demo'|'price_on_request'|'nsfas_accredited'|'nsfas_verified'|'source'|'source_url'|'last_confirmed_at'|'published_at'|'created_at'|'distance_to_campus_km'|'distance_km'>;
 /** NSFAS wording may only say "accredited" when staff verified it. */
 export function nsfasLabel(l: Facts): string | null {
-  if (l.nsfas_verified) return 'NSFAS-accredited';
-  if (l.nsfas_accredited) return 'NSFAS: host-declared';
+  if (l.nsfas_verified && l.source_url && l.last_confirmed_at) return 'NSFAS-accredited';
+  if (l.nsfas_accredited || l.nsfas_verified) return 'Host-declared';
   return null;
 }
 export const PRICE_ON_REQUEST = 'Contact the provider for fees and availability';

@@ -4,13 +4,16 @@ import { PageBody } from '@/components/SiteFrame';
 import { pageHead } from '@/lib/page-head';
 import { COMPANY, SUPPORT } from '@/data/company';
 import { supabase } from '@/integrations/supabase/client';
+import { usePublicSettings, formatLegalDate } from '@/hooks/use-public-settings';
 
 export const Route = createFileRoute('/privacy')({ head: () => pageHead('Privacy Policy | Res360', 'How Res360 handles personal information under POPIA.', '/privacy'), component: Privacy });
 
 function Privacy() {
   const [officer, setOfficer] = useState<{ name?: string | null; email?: string | null }>({});
   useEffect(() => { void supabase.rpc('information_officer').then(({ data }) => setOfficer((data ?? {}) as typeof officer)); }, []);
+  const st = usePublicSettings();
   return <PageBody title="Privacy Policy">
+    <p className="text-sm text-muted-foreground">Last updated {formatLegalDate(st.legal_last_updated) || '23 November 2026'}</p>
     <p>Res360 is a trading brand of {COMPANY.legalName} (CIPC {COMPANY.cipc}), {COMPANY.address}. {COMPANY.legalName} is the responsible party for personal information collected through this site under South Africa’s Protection of Personal Information Act (POPIA). We aim to follow POPIA; this policy is not a claim of independent certification.</p>
     <h2 className="text-xl font-bold">Information Officer</h2>
     <p>{officer.name || 'Information Officer, Res360'}{' · '}{officer.email ? <a href={`mailto:${officer.email}`} className="underline">{officer.email}</a> : <a href={`mailto:${SUPPORT.email}`} className="underline">{SUPPORT.email}</a>}</p>

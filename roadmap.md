@@ -49,3 +49,8 @@
 - [ ] P3 eight-status approval workflow + admin action log (approved; implementing)
 - [ ] P4 four granular verification labels (approved; implementing recorded checks)
 - [ ] Landlord name/phone on submission; email routing to hello@res360.org (needs email domain)
+
+## Fix list (23 Nov 2026)
+- [x] Settings for legal details, pricing note, NSFAS source; Last updated on Terms/Privacy; list form required fields + fees; photo before approval; NSFAS label rule; host-only readiness link
+- [ ] Fill office bearers, legal address, complaints email, Information Officer, NSFAS source link (owner to supply)
+- [ ] Vercel redeploy for www.res360.org

@@ -5,3 +5,5 @@ const base = { title: 'Sunny room near campus', location: '12 Main Rd', province
 test('listing requires the authority-to-advertise declaration', () => { assert.equal(listingSchema.safeParse({ ...base, consent: 'on' }).success, false); });
 test('listing requires terms and privacy consent', () => { assert.equal(listingSchema.safeParse({ ...base, declaration: 'on' }).success, false); });
 test('listing passes with declaration and consent', () => { assert.equal(listingSchema.safeParse({ ...base, declaration: 'on', consent: 'on', deposit_zar: '', room_type: 'single' }).success, true); });
+test('room type is required', () => { assert.equal(listingSchema.safeParse({ ...base, declaration: 'on', consent: 'on', deposit_zar: '' }).success, false); });
+test('price must be above zero', () => { assert.equal(listingSchema.safeParse({ ...base, declaration: 'on', consent: 'on', deposit_zar: '', room_type: 'single', monthly_rent: '0' }).success, false); });

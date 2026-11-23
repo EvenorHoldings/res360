@@ -1129,6 +1129,7 @@ export type Database = {
           nsfas_accredited: boolean
           nsfas_verified: boolean
           organization_id: string | null
+          other_fees: string | null
           owner_id: string
           pet_friendly: boolean
           pet_policy_source_url: string | null
@@ -1187,6 +1188,7 @@ export type Database = {
           nsfas_accredited?: boolean
           nsfas_verified?: boolean
           organization_id?: string | null
+          other_fees?: string | null
           owner_id?: string
           pet_friendly?: boolean
           pet_policy_source_url?: string | null
@@ -1245,6 +1247,7 @@ export type Database = {
           nsfas_accredited?: boolean
           nsfas_verified?: boolean
           organization_id?: string | null
+          other_fees?: string | null
           owner_id?: string
           pet_friendly?: boolean
           pet_policy_source_url?: string | null
@@ -1850,10 +1853,17 @@ export type Database = {
         Row: {
           assistant_daily_cost_cap: number
           assistant_system_prompt: string
+          complaints_email: string | null
           emergency_contacts: Json
           id: number
           information_officer_email: string | null
           information_officer_name: string | null
+          legal_last_updated: string
+          legal_review_complete: boolean
+          legal_service_address: string | null
+          nsfas_deposit_source_url: string | null
+          office_bearers: string | null
+          pricing_host_note: string
           show_demo_listings: boolean
           staff_alert_email: string | null
           updated_at: string
@@ -1861,10 +1871,17 @@ export type Database = {
         Insert: {
           assistant_daily_cost_cap?: number
           assistant_system_prompt?: string
+          complaints_email?: string | null
           emergency_contacts?: Json
           id?: number
           information_officer_email?: string | null
           information_officer_name?: string | null
+          legal_last_updated?: string
+          legal_review_complete?: boolean
+          legal_service_address?: string | null
+          nsfas_deposit_source_url?: string | null
+          office_bearers?: string | null
+          pricing_host_note?: string
           show_demo_listings?: boolean
           staff_alert_email?: string | null
           updated_at?: string
@@ -1872,10 +1889,17 @@ export type Database = {
         Update: {
           assistant_daily_cost_cap?: number
           assistant_system_prompt?: string
+          complaints_email?: string | null
           emergency_contacts?: Json
           id?: number
           information_officer_email?: string | null
           information_officer_name?: string | null
+          legal_last_updated?: string
+          legal_review_complete?: boolean
+          legal_service_address?: string | null
+          nsfas_deposit_source_url?: string | null
+          office_bearers?: string | null
+          pricing_host_note?: string
           show_demo_listings?: boolean
           staff_alert_email?: string | null
           updated_at?: string
@@ -2192,6 +2216,7 @@ export type Database = {
         Returns: boolean
       }
       public_assurance_detail: { Args: { _listing: string }; Returns: Json }
+      public_site_settings: { Args: never; Returns: Json }
       record_signup_consent: {
         Args: { _marketing: boolean; _role: string }
         Returns: undefined
@@ -2276,6 +2301,7 @@ export type Database = {
           nsfas_accredited: boolean
           nsfas_verified: boolean
           organization_id: string | null
+          other_fees: string | null
           owner_id: string
           pet_friendly: boolean
           pet_policy_source_url: string | null
@@ -2349,6 +2375,7 @@ export type Database = {
           nsfas_accredited: boolean
           nsfas_verified: boolean
           organization_id: string | null
+          other_fees: string | null
           owner_id: string
           pet_friendly: boolean
           pet_policy_source_url: string | null

@@ -39,7 +39,9 @@
 - [x] Step 1: footer role links, final privacy wording, forgot/reset password, signup role + consents, /list form, share image + canonical + Organization data, chip icons, province order, CPUT merge, campus towns, assistant on all pages
 - [ ] Information Officer name/email: waits on owner to supply
 - [ ] Auth redirect list for res360.org / www: owner must add in auth settings; www→apex redirect added for Vercel
-- [ ] Step 2 (Microsoft sign-in, email domain features), steps 3–6
+- [ ] Step 2 (Microsoft sign-in, email domain features), steps 4–6
+- [x] Step 3: More filters (amenities), WhatsApp contact/Share, no-result searches report — all behind off switches
+- [ ] Step 3 remaining: saved-search email alerts (needs email domain), verified-tenant-only reviews, move-in/out checklist PDF
 
 ## Compliance brief (Nov 2026)
 - [x] P1 company disclosure, contacts, footer

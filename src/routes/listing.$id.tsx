@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { zar, type Listing } from '@/lib/listings';
+import { useFeatureFlags } from '@/hooks/use-feature-flag';
+import { whatsappContactUrl, whatsappShareUrl } from '@/lib/step3';
 import { campusDistance, nsfasLabel, petFriendlyAllowed, PRICE_ON_REQUEST, sourceLine } from '@/lib/listing-facts';
 
 export const Route = createFileRoute('/listing/$id')({
@@ -56,6 +58,7 @@ function ListingPage() {
               {listing.price_on_request?<p className="mt-3 text-lg font-semibold">{PRICE_ON_REQUEST}{listing.source_url&&<> · <a href={listing.source_url} target="_blank" rel="noopener noreferrer" className="underline">Provider page</a></>}</p>:<p className="mt-3 text-2xl font-bold">{zar.format(listing.monthly_rent)} <span className="text-base font-normal">/ month</span></p>}
               <p className="mt-1 text-xs">{sourceLine(listing)}</p>
               <ListingCheckLabels listing={listing}/>
+              <ShareRow listing={listing}/>
               <OwnerConfirm listing={listing} onDone={l=>setListing(l)}/>
               {listing.deposit_zar != null && <p className="text-sm">Deposit {zar.format(listing.deposit_zar)}</p>}
               {listing.room_type && <p className="text-sm capitalize">Room type: {listing.room_type}</p>}
@@ -100,4 +103,22 @@ function OwnerConfirm({ listing, onDone }: { listing: Listing; onDone: (l: Listi
     if (data) onDone(data); setNote('Thanks. Your listing is confirmed for another 30 days.');
   }
   return <div className="mt-3 rounded-lg border border-photo-line p-3 text-sm">{listing.status === 'stale' ? 'This listing is hidden from search until you confirm it is still available.' : 'Listings are hidden after 30 days unless you confirm they are still available.'} <Button type="button" size="sm" variant="outline" onClick={confirm} className="ml-2">Confirm still available</Button><p role="status" className="mt-1">{note}</p></div>;
+}
+
+function ShareRow({ listing }: { listing: Listing }) {
+  const flags = useFeatureFlags(['whatsapp_contact']);
+  const [note, setNote] = useState('');
+  if (!flags['whatsapp_contact']) return null;
+  const url = `https://www.res360.org/listing/${listing.id}`;
+  const contact = whatsappContactUrl(listing.whatsapp_public, listing.title, url);
+  async function share() {
+    if (typeof navigator !== 'undefined' && navigator.share) { try { await navigator.share({ title: listing.title, url }); } catch { /* cancelled */ } return; }
+    try { await navigator.clipboard.writeText(url); setNote('Link copied'); } catch { window.open(whatsappShareUrl(listing.title, url), '_blank', 'noopener'); }
+  }
+  return <div className="mt-3 flex flex-wrap gap-2">
+    {contact && <Button asChild variant="outline" className="min-h-11"><a href={contact} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></Button>}
+    <Button type="button" variant="outline" className="min-h-11" onClick={share}>Share</Button>
+    <Button asChild variant="ghost" className="min-h-11"><a href={whatsappShareUrl(listing.title, url)} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></Button>
+    <span role="status" className="self-center text-xs">{note}</span>
+  </div>;
 }

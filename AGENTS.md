@@ -35,3 +35,4 @@
 
 - Keep eight-state listing review in the additive approval_status field synchronized with legacy publication status via protected workflow functions; this preserves deployed search/import compatibility while preventing owner publication bypasses.
 - Record granular listing-check timestamps only through MFA administrator review or owner availability confirmation, invalidate detail/availability checks on material edits, and store private reasons in audit_log; this keeps public labels factual without exposing documents.
+- Step 3 helpers (amenity matching, wa.me links, no-result payloads) live in src/lib/step3.ts; WhatsApp contact shows only a host-opted-in listings.whatsapp_public number, and search_misses stores allowlisted filters via record_search_miss (never typed text); this keeps contact opt-in and the report anonymous.

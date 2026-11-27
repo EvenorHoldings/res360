@@ -1150,6 +1150,7 @@ export type Database = {
           suburb: string | null
           title: string
           verification_status: string
+          whatsapp_public: string | null
         }
         Insert: {
           accessible?: boolean
@@ -1209,6 +1210,7 @@ export type Database = {
           suburb?: string | null
           title: string
           verification_status?: string
+          whatsapp_public?: string | null
         }
         Update: {
           accessible?: boolean
@@ -1268,6 +1270,7 @@ export type Database = {
           suburb?: string | null
           title?: string
           verification_status?: string
+          whatsapp_public?: string | null
         }
         Relationships: [
           {
@@ -1849,6 +1852,24 @@ export type Database = {
           },
         ]
       }
+      search_misses: {
+        Row: {
+          created_at: string
+          filters: Json
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          filters: Json
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          filters?: Json
+          id?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           assistant_daily_cost_cap: number
@@ -2224,6 +2245,7 @@ export type Database = {
       }
       public_assurance_detail: { Args: { _listing: string }; Returns: Json }
       public_site_settings: { Args: never; Returns: Json }
+      record_search_miss: { Args: { _filters: Json }; Returns: undefined }
       record_signup_consent: {
         Args: { _marketing: boolean; _role: string }
         Returns: undefined
@@ -2329,6 +2351,7 @@ export type Database = {
           suburb: string | null
           title: string
           verification_status: string
+          whatsapp_public: string | null
         }[]
         SetofOptions: {
           from: "*"
@@ -2403,6 +2426,7 @@ export type Database = {
           suburb: string | null
           title: string
           verification_status: string
+          whatsapp_public: string | null
         }[]
         SetofOptions: {
           from: "*"

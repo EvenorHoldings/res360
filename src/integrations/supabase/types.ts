@@ -2173,6 +2173,13 @@ export type Database = {
       directory_safe_text: { Args: { _text: string }; Returns: string }
       evidence_path_listing: { Args: { _name: string }; Returns: string }
       expire_stale_listings: { Args: never; Returns: number }
+      feature_flag_states: {
+        Args: { _keys: string[] }
+        Returns: {
+          enabled: boolean
+          key: string
+        }[]
+      }
       get_data_health: { Args: never; Returns: Json }
       has_role: {
         Args: {

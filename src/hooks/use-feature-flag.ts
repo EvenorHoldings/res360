@@ -7,7 +7,7 @@ export function useFeatureFlags(keys: readonly string[]) {
   const joined = keys.join(',');
   useEffect(() => {
     let live = true;
-    supabase.from('feature_flags').select('key, enabled').in('key', joined.split(',')).then(({ data }) => {
+    supabase.rpc('feature_flag_states', { _keys: joined.split(',') }).then(({ data }) => {
       if (live && data) setFlags(Object.fromEntries(data.map((r) => [r.key, r.enabled === true])));
     });
     return () => { live = false; };

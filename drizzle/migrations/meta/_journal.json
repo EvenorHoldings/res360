@@ -183,6 +183,13 @@
       "when": 1795441014265,
       "tag": "0025_public_legal_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795792075114,
+      "tag": "0026_feature_flags_narrow_read",
+      "breakpoints": true
     }
   ]
 }

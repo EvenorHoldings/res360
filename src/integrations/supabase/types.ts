@@ -493,6 +493,60 @@ export type Database = {
           },
         ]
       }
+      collection_items: {
+        Row: {
+          collection_id: string
+          created_at: string
+          listing_id: string
+        }
+        Insert: {
+          collection_id: string
+          created_at?: string
+          listing_id: string
+        }
+        Update: {
+          collection_id?: string
+          created_at?: string
+          listing_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collection_items_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collections: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       consents: {
         Row: {
           granted_at: string
@@ -1900,6 +1954,48 @@ export type Database = {
         }
         Relationships: []
       }
+      share_links: {
+        Row: {
+          collection_id: string | null
+          created_at: string
+          listing_id: string | null
+          owner_id: string
+          revoked_at: string | null
+          token: string
+        }
+        Insert: {
+          collection_id?: string | null
+          created_at?: string
+          listing_id?: string | null
+          owner_id: string
+          revoked_at?: string | null
+          token: string
+        }
+        Update: {
+          collection_id?: string | null
+          created_at?: string
+          listing_id?: string | null
+          owner_id?: string
+          revoked_at?: string | null
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "share_links_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "share_links_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           assistant_daily_cost_cap: number
@@ -2220,6 +2316,10 @@ export type Database = {
         Returns: undefined
       }
       consume_ai_matching_request: { Args: never; Returns: boolean }
+      create_share_link: {
+        Args: { _collection: string; _listing: string }
+        Returns: string
+      }
       decide_corrective_action: {
         Args: { _action: string; _close: boolean; _reason: string }
         Returns: undefined
@@ -2473,6 +2573,13 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      shared_list: {
+        Args: { _token: string }
+        Returns: {
+          listing_ids: string[]
+          title: string
+        }[]
       }
       show_demo_listings: { Args: never; Returns: boolean }
       submit_listing_for_review: {

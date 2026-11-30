@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { MapPin, Heart, Share2 } from 'lucide-react';
+import { MapPin, Heart, Share2, Scale, Link2 } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { supabase } from '@/integrations/supabase/client';
+import { useCompare, useSaved } from '@/hooks/use-saved';
 import { zar, type Listing } from '@/lib/listings';
 import { campusTravelLabel, nsfasLabel, petFriendlyAllowed, PRICE_ON_REQUEST, sourceLine } from '@/lib/listing-facts';
 import { AMENITY_FILTERS, matchesAmenities, whatsappShareUrl, type AmenityKey } from '@/lib/step3';
@@ -19,21 +19,19 @@ const CARD_AMENITIES: AmenityKey[] = ['power', 'wifi', 'furnished', 'meals'];
 export function ListingCard({ listing, budget, distanceFilterOn = false }: { listing: Listing; budget?: number | null; distanceFilterOn?: boolean }) {
   const photos = (listing.image_urls ?? []).filter((u) => /^https:\/\//.test(u));
   const over = overBudget(listing, budget);
-  const [saved, setSaved] = useState(false);
+  const { saved, toggle } = useSaved(listing.id);
+  const compare = useCompare();
+  const comparing = compare.list.includes(listing.id);
   const [message, setMessage] = useState('');
   const flags = useFeatureFlags(['whatsapp_contact']);
   const travel = campusTravelLabel(listing);
   const shown = AMENITY_FILTERS.filter((a) => CARD_AMENITIES.includes(a.key) && matchesAmenities(listing.amenities, [a.key]));
   const shareUrl = `https://www.res360.org/listing/${listing.id}`;
 
-  async function save() {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setMessage('Sign in to save residences.'); return; }
-    const { error } = saved
-      ? await supabase.from('saved_listings').delete().eq('listing_id', listing.id).eq('user_id', user.id)
-      : await supabase.from('saved_listings').insert({ listing_id: listing.id, user_id: user.id });
-    if (error) setMessage('Could not update saved residences.');
-    else { setSaved(!saved); setMessage(saved ? 'Removed from saved' : 'Saved'); }
+  async function save() { setMessage(await toggle()); }
+  function compareToggle() { setMessage(compare.toggle(listing.id) || (comparing ? 'Removed from compare' : 'Added to compare')); }
+  async function copyLink() {
+    try { await navigator.clipboard.writeText(shareUrl); setMessage('Link copied'); } catch { setMessage(shareUrl); }
   }
 
   return <article className="flex flex-col overflow-hidden rounded-lg border border-photo-line bg-photo-panel text-left backdrop-blur-[14px]">
@@ -71,6 +69,10 @@ export function ListingCard({ listing, budget, distanceFilterOn = false }: { lis
     <ListingCheckLabels listing={listing} />
     <p className="mt-3 text-xs text-photo-foreground/80">{sourceLine(listing)}</p>
     <p className="mt-1 text-xs"><Link to="/listing/$id" params={{ id: listing.id }} className="underline">Assurance details · Evidence and dates</Link></p>
+    <div className="mt-3 flex flex-wrap gap-3 text-xs">
+      <button type="button" aria-pressed={comparing} onClick={compareToggle} className="inline-flex items-center gap-1 underline"><Scale size={13} aria-hidden="true" /> {comparing ? 'In compare' : 'Compare'}</button>
+      <button type="button" onClick={copyLink} className="inline-flex items-center gap-1 underline"><Link2 size={13} aria-hidden="true" /> Copy link</button>
+    </div>
     {flags['whatsapp_contact'] && <p className="mt-2 text-xs"><a href={whatsappShareUrl(listing.title, shareUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline"><Share2 size={13} aria-hidden="true" /> Share on WhatsApp</a></p>}
     <p className="mt-2 text-xs" role="status">{message}</p>
     </div>

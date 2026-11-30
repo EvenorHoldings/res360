@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as HelpRouteImport } from './routes/help'
@@ -33,6 +34,7 @@ import { Route as AuthenticatedOperationsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedPortfolioRouteImport } from './routes/_authenticated/portfolio'
 import { Route as AuthenticatedSafetyOperationsRouteImport } from './routes/_authenticated/safety-operations'
 import { Route as ListingIdRouteImport } from './routes/listing.$id'
+import { Route as SharedTokenRouteImport } from './routes/shared/$token'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicAssistantEndRouteImport } from './routes/api/public/assistant-end'
 
@@ -53,6 +55,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -156,6 +163,11 @@ const ListingIdRoute = ListingIdRouteImport.update({
   path: '/listing/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SharedTokenRoute = SharedTokenRouteImport.update({
+  id: '/shared/$token',
+  path: '/shared/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
   id: '/api/public/assistant',
   path: '/api/public/assistant',
@@ -171,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/help': typeof HelpRoute
@@ -191,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/portfolio': typeof AuthenticatedPortfolioRoute
   '/safety-operations': typeof AuthenticatedSafetyOperationsRoute
   '/listing/$id': typeof ListingIdRoute
+  '/shared/$token': typeof SharedTokenRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-end': typeof ApiPublicAssistantEndRoute
 }
@@ -198,6 +212,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/help': typeof HelpRoute
@@ -218,6 +233,7 @@ export interface FileRoutesByTo {
   '/portfolio': typeof AuthenticatedPortfolioRoute
   '/safety-operations': typeof AuthenticatedSafetyOperationsRoute
   '/listing/$id': typeof ListingIdRoute
+  '/shared/$token': typeof SharedTokenRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-end': typeof ApiPublicAssistantEndRoute
 }
@@ -227,6 +243,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/help': typeof HelpRoute
@@ -247,6 +264,7 @@ export interface FileRoutesById {
   '/_authenticated/portfolio': typeof AuthenticatedPortfolioRoute
   '/_authenticated/safety-operations': typeof AuthenticatedSafetyOperationsRoute
   '/listing/$id': typeof ListingIdRoute
+  '/shared/$token': typeof SharedTokenRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-end': typeof ApiPublicAssistantEndRoute
 }
@@ -256,6 +274,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/compare'
     | '/contact'
     | '/disclaimer'
     | '/help'
@@ -276,6 +295,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/safety-operations'
     | '/listing/$id'
+    | '/shared/$token'
     | '/api/public/assistant'
     | '/api/public/assistant-end'
   fileRoutesByTo: FileRoutesByTo
@@ -283,6 +303,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/compare'
     | '/contact'
     | '/disclaimer'
     | '/help'
@@ -303,6 +324,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/safety-operations'
     | '/listing/$id'
+    | '/shared/$token'
     | '/api/public/assistant'
     | '/api/public/assistant-end'
   id:
@@ -311,6 +333,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/$'
     | '/about'
+    | '/compare'
     | '/contact'
     | '/disclaimer'
     | '/help'
@@ -331,6 +354,7 @@ export interface FileRouteTypes {
     | '/_authenticated/portfolio'
     | '/_authenticated/safety-operations'
     | '/listing/$id'
+    | '/shared/$token'
     | '/api/public/assistant'
     | '/api/public/assistant-end'
   fileRoutesById: FileRoutesById
@@ -340,6 +364,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
+  CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   HelpRoute: typeof HelpRoute
@@ -356,6 +381,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
   ListingIdRoute: typeof ListingIdRoute
+  SharedTokenRoute: typeof SharedTokenRoute
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiPublicAssistantEndRoute: typeof ApiPublicAssistantEndRoute
 }
@@ -388,6 +414,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -530,6 +563,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shared/$token': {
+      id: '/shared/$token'
+      path: '/shared/$token'
+      fullPath: '/shared/$token'
+      preLoaderRoute: typeof SharedTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/assistant': {
       id: '/api/public/assistant'
       path: '/api/public/assistant'
@@ -569,6 +609,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
+  CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   HelpRoute: HelpRoute,
@@ -585,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
   ListingIdRoute: ListingIdRoute,
+  SharedTokenRoute: SharedTokenRoute,
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiPublicAssistantEndRoute: ApiPublicAssistantEndRoute,
 }

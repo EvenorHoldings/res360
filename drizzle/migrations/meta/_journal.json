@@ -218,6 +218,20 @@
       "when": 1796028280779,
       "tag": "0030_search_filters_budget",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796028569253,
+      "tag": "0031_collections_share_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796028576648,
+      "tag": "0032_collections_indexes",
+      "breakpoints": true
     }
   ]
 }

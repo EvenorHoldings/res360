@@ -1,8 +1,9 @@
+import { OwnerTools } from '@/components/OwnerTools';
+import { EnquiryForm } from '@/components/EnquiryForm';
 import { ListingCheckLabels } from '@/components/ListingCheckLabels';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ConcernForm } from '@/components/assurance/StudentSafety';
-import { useEffect, useState, type FormEvent } from 'react';
-import { z } from 'zod';
+import { useEffect, useState } from 'react';
 import { AssuranceDetail } from '@/components/assurance/AssuranceDetail';
 import { SiteFrame } from '@/components/SiteFrame';
 import { RentCalculator } from '@/components/RentCalculator';
@@ -27,24 +28,13 @@ export const Route = createFileRoute('/listing/$id')({
   component: ListingPage,
 });
 
-const enquirySchema = z.object({ message: z.string().trim().min(10, 'Please write at least 10 characters.').max(1000), preferred_move_in: z.string().optional() });
 
 function ListingPage() {
   const { id } = Route.useParams();
   const [listing, setListing] = useState<Listing | null | undefined>(undefined);
-  const [msg, setMsg] = useState('');
   useEffect(() => { void supabase.from('listings').select('*').eq('id', id).maybeSingle().then(({ data }) => setListing(data)); }, [id]);
 
-  async function enquire(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setMsg('Please sign in to request a viewing.'); return; }
-    const parsed = enquirySchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
-    if (!parsed.success) { setMsg(parsed.error.issues[0]?.message ?? 'Check your details.'); return; }
-    const { error } = await supabase.from('enquiries').insert({ listing_id: id, student_id: user.id, message: parsed.data.message, preferred_move_in: parsed.data.preferred_move_in || null });
-    setMsg(error ? 'Could not send your request. Please try again.' : 'Viewing request sent to the host.');
-    if (!error) e.currentTarget.reset();
-  }
+
 
   return (
     <SiteFrame>
@@ -62,6 +52,7 @@ function ListingPage() {
               <ListingCheckLabels listing={listing}/>
               <ShareRow listing={listing}/>
               <OwnerConfirm listing={listing} onDone={l=>setListing(l)}/>
+              <OwnerTools listing={listing} onDone={l=>setListing(l)}/>
               {listing.deposit_zar != null && <p className="text-sm">Deposit {zar.format(listing.deposit_zar)}</p>}
               {listing.room_type && <p className="text-sm capitalize">Room type: {listing.room_type}</p>}
               {listing.available_from && <p className="text-sm">Available from {new Date(listing.available_from).toLocaleDateString('en-ZA')}</p>}
@@ -77,14 +68,7 @@ function ListingPage() {
               {listing.amenities.length > 0 && <><h2 className="mt-5 text-lg">Amenities</h2><ul className="mt-1 list-disc pl-5 text-sm">{listing.amenities.map((a) => <li key={a}>{a}</li>)}</ul></>}
               <AssuranceDetail listingId={listing.id}/>
               <StudentReviews listingId={listing.id}/>
-              <form onSubmit={enquire} className="mt-6 space-y-3 border-t border-photo-line pt-5">
-                <h2 className="text-lg">Request viewing</h2>
-                <label className="block text-sm">Message<textarea name="message" required maxLength={1000} className="mt-1 min-h-24 w-full rounded-md bg-photo-foreground p-3 text-photo-ink" /></label>
-                <label className="block text-sm">Preferred move-in<input name="preferred_move_in" type="date" className="mt-1 min-h-11 w-full rounded-md bg-photo-foreground px-3 text-photo-ink" /></label>
-                <Button type="submit" className="rounded-full bg-photo-action text-photo-ink hover:bg-photo-action/90">Send request</Button>
-                <p role="status" className="text-sm">{msg} {msg.startsWith('Please sign in') && <Link to="/login" className="underline">Sign in</Link>}</p>
-                <p className="text-xs">Your message and account name are shared with this provider so they can reply. See our <Link to="/privacy" className="underline">Privacy Policy</Link>. Never pay before viewing and verifying the provider.</p>
-              </form>
+              <EnquiryForm listing={listing}/>
               <details className="mt-6 border-t border-photo-line pt-4"><summary className="cursor-pointer font-semibold">Report Listing</summary><p className="mt-2 text-sm">Fake accommodation, wrong price, unavailable, suspicious payment request, misleading photos or unresponsive provider. Reports are private and go to the Res360 team.</p><ConcernForm listingId={listing.id}/></details>
               <MobileListingBar listing={listing}/>
             </article>

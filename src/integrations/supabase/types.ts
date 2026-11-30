@@ -697,33 +697,51 @@ export type Database = {
       enquiries: {
         Row: {
           created_at: string
+          host_reply: string | null
           id: string
           is_demo: boolean
+          kind: string
           listing_id: string
           message: string
+          preferred_dates: string[]
           preferred_move_in: string | null
+          preset_questions: string[]
+          responded_at: string | null
           status: string
           student_id: string
+          viewing_type: string | null
         }
         Insert: {
           created_at?: string
+          host_reply?: string | null
           id?: string
           is_demo?: boolean
+          kind?: string
           listing_id: string
           message: string
+          preferred_dates?: string[]
           preferred_move_in?: string | null
+          preset_questions?: string[]
+          responded_at?: string | null
           status?: string
           student_id: string
+          viewing_type?: string | null
         }
         Update: {
           created_at?: string
+          host_reply?: string | null
           id?: string
           is_demo?: boolean
+          kind?: string
           listing_id?: string
           message?: string
+          preferred_dates?: string[]
           preferred_move_in?: string | null
+          preset_questions?: string[]
+          responded_at?: string | null
           status?: string
           student_id?: string
+          viewing_type?: string | null
         }
         Relationships: [
           {
@@ -1228,6 +1246,7 @@ export type Database = {
           suburb: string | null
           title: string
           verification_status: string
+          video_url: string | null
           whatsapp_public: string | null
         }
         Insert: {
@@ -1291,6 +1310,7 @@ export type Database = {
           suburb?: string | null
           title: string
           verification_status?: string
+          video_url?: string | null
           whatsapp_public?: string | null
         }
         Update: {
@@ -1354,6 +1374,7 @@ export type Database = {
           suburb?: string | null
           title?: string
           verification_status?: string
+          video_url?: string | null
           whatsapp_public?: string | null
         }
         Relationships: [
@@ -2363,6 +2384,7 @@ export type Database = {
           verifications: Json
         }[]
       }
+      listing_response_hours: { Args: { _listing: string }; Returns: number }
       listing_review_feedback: {
         Args: { _listing: string }
         Returns: {
@@ -2390,6 +2412,10 @@ export type Database = {
           _evidence?: string[]
           _note: string
         }
+        Returns: undefined
+      }
+      respond_enquiry: {
+        Args: { _enquiry: string; _reply: string }
         Returns: undefined
       }
       review_readiness: {
@@ -2487,6 +2513,7 @@ export type Database = {
           suburb: string | null
           title: string
           verification_status: string
+          video_url: string | null
           whatsapp_public: string | null
         }[]
         SetofOptions: {
@@ -2565,6 +2592,7 @@ export type Database = {
           suburb: string | null
           title: string
           verification_status: string
+          video_url: string | null
           whatsapp_public: string | null
         }[]
         SetofOptions: {

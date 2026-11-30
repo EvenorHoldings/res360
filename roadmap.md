@@ -73,4 +73,5 @@
 ## Zillow-style brief (30 Nov 2026)
 - [x] Parts 1–3 and 7: split map/list, price pins, campus marker, radius, search this area, five sorts, sticky filter bar + mobile sheet, strict filters, photo/new/price-reduced/available badges, saved budget + within-budget toggle
 - [ ] Hosts can't yet enter lease length (10/12 months), so that filter returns nothing until the listing form collects it (part 10)
-- [ ] Parts 4–6, 8–11: saving/collections/share links, saved searches + alerts (needs email), natural-language chips, compare, enquiries, landlord completeness
+- [x] Parts 4, 8, 9, 10: saves/lists/share links, compare, enquiries, landlord completeness
+- [ ] Parts 5–6: saved searches + email alerts (needs email sending set up), natural-language chips; enquiry email to hosts (needs email)

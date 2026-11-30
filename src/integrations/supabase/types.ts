@@ -1882,6 +1882,7 @@ export type Database = {
           legal_last_updated: string
           legal_review_complete: boolean
           legal_service_address: string | null
+          nsfas_accommodation_allowance: number | null
           nsfas_deposit_source_url: string | null
           office_bearers: string | null
           pricing_host_note: string
@@ -1900,6 +1901,7 @@ export type Database = {
           legal_last_updated?: string
           legal_review_complete?: boolean
           legal_service_address?: string | null
+          nsfas_accommodation_allowance?: number | null
           nsfas_deposit_source_url?: string | null
           office_bearers?: string | null
           pricing_host_note?: string
@@ -1918,6 +1920,7 @@ export type Database = {
           legal_last_updated?: string
           legal_review_complete?: boolean
           legal_service_address?: string | null
+          nsfas_accommodation_allowance?: number | null
           nsfas_deposit_source_url?: string | null
           office_bearers?: string | null
           pricing_host_note?: string

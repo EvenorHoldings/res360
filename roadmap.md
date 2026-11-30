@@ -56,3 +56,16 @@
 - [x] Settings for legal details, pricing note, NSFAS source; Last updated on Terms/Privacy; list form required fields + fees; photo before approval; NSFAS label rule; host-only readiness link
 - [ ] Fill office bearers, legal address, complaints email, Information Officer, NSFAS source link (owner to supply)
 - [ ] Vercel redeploy for www.res360.org
+
+## Student-oriented UX brief (30 Nov 2026)
+- [x] Hero: campus photography (WebP, mobile-sized), dark scrim, new headline/subline/tagline
+- [x] Search: single campus typeahead + popular chips; budget slider, NSFAS, room type; no required asterisks
+- [x] Cards: NSFAS label, walking time / shuttle label, amenity badges, Verified by Res360 badge
+- [x] Nav: Find a room, Rent calculator, Saved, Help + List your space, Login, Sign up; Pitch/Pricing in footer
+- [x] Copy: "Every listing checked before it goes live", "List your room in 3 minutes", "Plan your budget"
+- [x] Calculator: #rent-calculator anchor, "Will it fit my budget?", editable NSFAS allowance preset
+- [x] Trust: Verified badge tooltip, student-reviews module (hidden at zero reviews), campuses-covered strip
+- [x] Mobile: sticky bottom bar with Save (+ WhatsApp when a host opts in); smaller hero images
+- [ ] NSFAS accommodation allowance amount: owner to confirm the figure before it is shown as a preset
+- [ ] Verified-badge tooltip wording and campuses strip ordering: owner to review
+- [ ] Vercel redeploy so the new homepage, nav and cards reach www.res360.org

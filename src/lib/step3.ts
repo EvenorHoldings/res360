@@ -5,8 +5,15 @@ export const AMENITY_FILTERS = [
   { key: 'security', label: '24-hour security', words: ['24-hour security', '24 hour security', '24/7 security', '24hr security', 'security guard', 'guarded'] },
   { key: 'furnished', label: 'Furnished', words: ['furnished'] },
   { key: 'utilities', label: 'Utilities included', words: ['utilities included', 'water and electricity included', 'electricity included', 'all inclusive', 'all-inclusive'] },
+  { key: 'meals', label: 'Meals included', words: ['meals included', 'meal plan', 'catering', 'meals provided', 'three meals', 'breakfast and dinner', 'in-house chef'] },
+  { key: 'shuttle', label: 'Shuttle to campus', words: ['shuttle', 'campus shuttle', 'shuttle service', 'shuttle to campus'] },
 ] as const;
 export type AmenityKey = (typeof AMENITY_FILTERS)[number]['key'];
+
+/** Which amenity filters this host's own amenity text satisfies. Used for card badges. */
+export function matchedAmenityKeys(amenities: readonly string[] | null | undefined): AmenityKey[] {
+  return AMENITY_FILTERS.filter((a) => matchesAmenities(amenities, [a.key])).map((a) => a.key);
+}
 
 /** True when the host's amenity list mentions every requested amenity. "Unfurnished" never counts as furnished. */
 export function matchesAmenities(amenities: readonly string[] | null | undefined, wanted: readonly AmenityKey[]): boolean {

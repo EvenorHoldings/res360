@@ -5,7 +5,8 @@ export type PublicSettings = {
   information_officer_name?: string | null; information_officer_email?: string | null;
   office_bearers?: string | null; legal_service_address?: string | null; complaints_email?: string | null;
   legal_review_complete?: boolean; legal_last_updated?: string | null; pricing_host_note?: string | null;
-  nsfas_deposit_source_url?: string | null; emergency_contacts?: { label: string | null; number: string | null }[];
+  nsfas_deposit_source_url?: string | null; nsfas_accommodation_allowance?: number | null;
+  emergency_contacts?: { label: string | null; number: string | null }[];
 };
 export const DEFAULT_PRICING_NOTE = 'Res360 is free to use. Any future paid options will be announced here before they apply.';
 /** Public, admin-editable settings. Missing or failing = empty (pages fall back to safe defaults). */

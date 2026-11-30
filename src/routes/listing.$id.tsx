@@ -13,6 +13,8 @@ import { zar, type Listing } from '@/lib/listings';
 import { useFeatureFlags } from '@/hooks/use-feature-flag';
 import { whatsappContactUrl, whatsappShareUrl } from '@/lib/step3';
 import { campusDistance, nsfasLabel, petFriendlyAllowed, PRICE_ON_REQUEST, sourceLine } from '@/lib/listing-facts';
+import { StudentReviews } from '@/components/StudentReviews';
+import { MobileListingBar } from '@/components/MobileListingBar';
 
 export const Route = createFileRoute('/listing/$id')({
   head: () => ({ meta: [
@@ -74,6 +76,7 @@ function ListingPage() {
               <p className="mt-4 whitespace-pre-line">{listing.description}</p>
               {listing.amenities.length > 0 && <><h2 className="mt-5 text-lg">Amenities</h2><ul className="mt-1 list-disc pl-5 text-sm">{listing.amenities.map((a) => <li key={a}>{a}</li>)}</ul></>}
               <AssuranceDetail listingId={listing.id}/>
+              <StudentReviews listingId={listing.id}/>
               <form onSubmit={enquire} className="mt-6 space-y-3 border-t border-photo-line pt-5">
                 <h2 className="text-lg">Request viewing</h2>
                 <label className="block text-sm">Message<textarea name="message" required maxLength={1000} className="mt-1 min-h-24 w-full rounded-md bg-photo-foreground p-3 text-photo-ink" /></label>
@@ -83,6 +86,7 @@ function ListingPage() {
                 <p className="text-xs">Your message and account name are shared with this provider so they can reply. See our <Link to="/privacy" className="underline">Privacy Policy</Link>. Never pay before viewing and verifying the provider.</p>
               </form>
               <details className="mt-6 border-t border-photo-line pt-4"><summary className="cursor-pointer font-semibold">Report Listing</summary><p className="mt-2 text-sm">Fake accommodation, wrong price, unavailable, suspicious payment request, misleading photos or unresponsive provider. Reports are private and go to the Res360 team.</p><ConcernForm listingId={listing.id}/></details>
+              <MobileListingBar listing={listing}/>
             </article>
             <RentCalculator initialRent={listing.monthly_rent} />
           </div>

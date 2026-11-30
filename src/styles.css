@@ -190,6 +190,16 @@
 .res-hero input:not([type="checkbox"]), .res-hero textarea { background: var(--brand-on-dark); color: var(--photo-ink); }
 .res-hero button[aria-pressed="true"] { background: var(--brand-gold); color: var(--photo-ink); }
 
+/* Dark gradient scrim keeps hero copy legible over campus photography. */
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--brand-navy) 86%, transparent) 0%,
+    color-mix(in oklab, var(--brand-navy) 52%, transparent) 45%,
+    color-mix(in oklab, var(--brand-navy) 92%, transparent) 100%
+  );
+}
+
 /* Legacy form surfaces retain their contrast across all existing public pages. */
 form input:not([type="checkbox"]):not([type="range"]), form textarea, form select {
   background-color: var(--background);

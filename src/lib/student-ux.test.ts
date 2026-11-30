@@ -7,8 +7,9 @@ import { INSTITUTION_CATALOG, matchingInstitutions } from '../data/institution-c
 
 const base = {
   is_demo: false, price_on_request: false, nsfas_accredited: false, nsfas_verified: false,
-  source: 'host_submitted', source_url: null, last_confirmed_at: null, published_at: null,
-  created_at: '2026-11-01T00:00:00Z', distance_to_campus_km: null, distance_km: null, amenities: [] as string[],
+  source: 'host_submitted', source_url: null as string | null, last_confirmed_at: null as string | null,
+  published_at: null as string | null, created_at: '2026-11-01T00:00:00Z',
+  distance_to_campus_km: null as number | null, distance_km: null as number | null, amenities: [] as string[],
 };
 const facts = (over: Partial<typeof base>) => ({ ...base, ...over });
 

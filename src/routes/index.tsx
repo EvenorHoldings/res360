@@ -52,7 +52,7 @@ function Index() {
     if (mode === 'list') return;
     setSearching(true); setSearchError(''); setSearched(false);
     try {
-      const rows = await searchListings({ query, province, city, institution: university, maxRent, roomType: (roomType || undefined) as never, nsfas, lgbtq: filters.includes('lgbtq'), pet: filters.includes('pet'), accessible: filters.includes('accessible') });
+      const rows = await searchListings({ query, province, city, institution: university, maxRent: maxRent < 12000 ? maxRent : undefined, roomType: (roomType || undefined) as never, nsfas, lgbtq: filters.includes('lgbtq'), pet: filters.includes('pet'), accessible: filters.includes('accessible') });
       setResults(rows); setSearched(true);
     } catch { setSearchError('Search is unavailable right now. Please try again.'); setResults([]); } finally { setSearching(false); }
   }

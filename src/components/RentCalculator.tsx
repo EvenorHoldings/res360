@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { zar } from '@/lib/listings';
 import { usePublicSettings } from '@/hooks/use-public-settings';
+import { useBudget } from '@/hooks/use-budget';
+import { useEffect } from 'react';
 
 type Result = { total: number; upfront: number; perPerson: number; perYear: number; rent: number; months: number; people: number };
 
@@ -14,6 +16,13 @@ export function RentCalculator({ initialRent, anchorId = 'rent-calculator' }: { 
   const [allowance, setAllowance] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState('');
+  const { budget } = useBudget();
+  // Pre-fill from the student's saved budget once, without overwriting anything they typed.
+  useEffect(() => {
+    if (!budget) return;
+    if (budget.allowance_zar != null) setAllowance((v) => v || String(budget.allowance_zar));
+    if (!initialRent && budget.monthly_budget_zar != null) setRent((v) => v || String(budget.monthly_budget_zar));
+  }, [budget, initialRent]);
   const settings = usePublicSettings();
   const preset = Number(settings.nsfas_accommodation_allowance);
   const hasPreset = Number.isFinite(preset) && preset > 0;

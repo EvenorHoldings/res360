@@ -6,6 +6,10 @@ import { CityChoices, PROVINCES } from '@/components/InstitutionChoices';
 import { CampusTypeahead, type CampusSelection } from '@/components/CampusTypeahead';
 import { PrideIcon, PawIcon, AccessIcon } from '@/components/FeatureIcons';
 import type { SearchFilters } from '@/lib/listings';
+import { AMENITY_FILTERS, type AmenityKey } from '@/lib/step3';
+import { RADIUS_OPTIONS } from '@/lib/search-rules';
+
+const MAX_SLIDER = 12000;
 
 const money = (n: number) => `R ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}`;
 
@@ -20,6 +24,9 @@ export function SearchForm({ initial = {}, onSearch, busy = false }: { initial?:
   const [roomType, setRoomType] = useState<SearchFilters['roomType']>(initial.roomType);
   const [moveIn, setMoveIn] = useState(initial.moveIn ?? '');
   const [distance, setDistance] = useState(initial.maxDistance);
+  const [minRent, setMinRent] = useState(initial.minRent ? String(initial.minRent) : '');
+  const [amenities, setAmenities] = useState<AmenityKey[]>(initial.amenities ?? []);
+  const [lease, setLease] = useState<SearchFilters['leaseMonths']>(initial.leaseMonths);
   const [nsfas, setNsfas] = useState(initial.nsfas ?? false);
   const [lgbtq, setLgbtq] = useState(initial.lgbtq ?? false);
   const [pet, setPet] = useState(initial.pet ?? false);
@@ -34,7 +41,9 @@ export function SearchForm({ initial = {}, onSearch, busy = false }: { initial?:
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    onSearch({ query, province, city, institutionType, institution, maxRent, roomType, moveIn, maxDistance: distance, nsfas, lgbtq, pet, accessible });
+    const min = Number(minRent);
+    onSearch({ query, province, city, institutionType, institution, minRent: minRent && min > 0 ? min : undefined, maxRent: maxRent < MAX_SLIDER ? maxRent : undefined,
+      roomType, moveIn, maxDistance: distance, nsfas, lgbtq, pet, accessible, amenities, leaseMonths: lease, sort: initial.sort });
   }
 
   const input = 'min-h-11 w-full rounded-sm border border-input bg-background px-3 text-foreground';
@@ -56,8 +65,8 @@ export function SearchForm({ initial = {}, onSearch, busy = false }: { initial?:
 
       <div className="mt-5 grid gap-4 border-t border-photo-line pt-5 sm:grid-cols-3">
         <label className="text-sm">
-          Budget: <strong>{money(maxRent)}</strong> / month
-          <input type="range" min="1000" max="12000" step="500" value={maxRent} onChange={(e) => setMaxRent(Number(e.target.value))} className="mt-3 w-full accent-primary" />
+          Max rent: <strong>{maxRent >= MAX_SLIDER ? 'Any' : money(maxRent)}</strong>{maxRent < MAX_SLIDER && ' / month'}
+          <input type="range" min="1000" max={MAX_SLIDER} step="500" value={maxRent} onChange={(e) => setMaxRent(Number(e.target.value))} className="mt-3 w-full accent-primary" />
         </label>
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <Checkbox checked={nsfas} onCheckedChange={(v) => setNsfas(v === true)} /> NSFAS-accredited
@@ -98,15 +107,29 @@ export function SearchForm({ initial = {}, onSearch, busy = false }: { initial?:
               <option value="">All types</option>{['Public University', 'TVET College', 'Private Institution'].map((t) => <option key={t}>{t}</option>)}
             </select>
           </label>
-          <label className="text-sm">Move-in month
-            <input type="month" value={moveIn.slice(0, 7)} onChange={(e) => setMoveIn(e.target.value ? `${e.target.value}-01` : '')} className={`${input} mt-1`} />
+          <label className="text-sm">Min rent (R)
+            <input type="number" inputMode="numeric" min="0" step="100" value={minRent} onChange={(e) => setMinRent(e.target.value)} placeholder="No minimum" className={`${input} mt-1`} />
           </label>
-          <label className="text-sm">Max campus distance
+          <label className="text-sm">Available by
+            <input type="date" value={moveIn} onChange={(e) => setMoveIn(e.target.value)} className={`${input} mt-1`} />
+          </label>
+          <label className="text-sm">Distance to campus
             <select value={distance ?? ''} onChange={(e) => setDistance(e.target.value ? Number(e.target.value) : undefined)} className={`${input} mt-1`}>
-              <option value="">Any</option>{[0.5, 1, 2, 5].map((n) => <option key={n} value={n}>{n} km</option>)}
+              <option value="">Any</option>{RADIUS_OPTIONS.map((r) => <option key={r.label} value={r.km}>{r.label}</option>)}
+            </select>
+          </label>
+          <label className="text-sm">Lease length
+            <select value={lease ?? ''} onChange={(e) => setLease(e.target.value ? (Number(e.target.value) as 10 | 12) : undefined)} className={`${input} mt-1`}>
+              <option value="">Any</option><option value="10">10 months</option><option value="12">12 months</option>
             </select>
           </label>
         </div>
+        <div role="group" aria-label="Included in the rent" className="mt-4 flex flex-wrap gap-2">
+          {AMENITY_FILTERS.map((a) => { const on = amenities.includes(a.key); return (
+            <Button key={a.key} type="button" variant={on ? 'default' : 'outline'} aria-pressed={on} className="min-h-11 rounded-sm"
+              onClick={() => setAmenities(on ? amenities.filter((k) => k !== a.key) : [...amenities, a.key])}>{a.label}</Button>); })}
+        </div>
+        <p className="mt-2 text-xs opacity-75">Residences that don't say are left out when a filter is on. Inclusions are what hosts list.</p>
       </details>
 
       <p className="mt-3 text-xs opacity-75">Every listing checked before it goes live.</p>

@@ -69,3 +69,8 @@
 - [ ] NSFAS accommodation allowance amount: owner to confirm the figure before it is shown as a preset
 - [ ] Verified-badge tooltip wording and campuses strip ordering: owner to review
 - [ ] Vercel redeploy so the new homepage, nav and cards reach www.res360.org
+
+## Zillow-style brief (30 Nov 2026)
+- [x] Parts 1–3 and 7: split map/list, price pins, campus marker, radius, search this area, five sorts, sticky filter bar + mobile sheet, strict filters, photo/new/price-reduced/available badges, saved budget + within-budget toggle
+- [ ] Hosts can't yet enter lease length (10/12 months), so that filter returns nothing until the listing form collects it (part 10)
+- [ ] Parts 4–6, 8–11: saving/collections/share links, saved searches + alerts (needs email), natural-language chips, compare, enquiries, landlord completeness

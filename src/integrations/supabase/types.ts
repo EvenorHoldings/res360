@@ -369,6 +369,27 @@ export type Database = {
           },
         ]
       }
+      budget_profiles: {
+        Row: {
+          allowance_zar: number | null
+          monthly_budget_zar: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          allowance_zar?: number | null
+          monthly_budget_zar?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          allowance_zar?: number | null
+          monthly_budget_zar?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       campuses: {
         Row: {
           city_id: string
@@ -1121,6 +1142,7 @@ export type Database = {
           last_audited_at: string | null
           last_confirmed_at: string | null
           lat: number | null
+          lease_months: number[] | null
           lgbtq_friendly: boolean
           lng: number | null
           location: string
@@ -1134,7 +1156,9 @@ export type Database = {
           pet_friendly: boolean
           pet_policy_source_url: string | null
           pet_policy_verified: boolean
+          previous_monthly_rent: number | null
           price_on_request: boolean
+          price_reduced_at: string | null
           province: string
           province_id: number | null
           published_at: string | null
@@ -1181,6 +1205,7 @@ export type Database = {
           last_audited_at?: string | null
           last_confirmed_at?: string | null
           lat?: number | null
+          lease_months?: number[] | null
           lgbtq_friendly?: boolean
           lng?: number | null
           location: string
@@ -1194,7 +1219,9 @@ export type Database = {
           pet_friendly?: boolean
           pet_policy_source_url?: string | null
           pet_policy_verified?: boolean
+          previous_monthly_rent?: number | null
           price_on_request?: boolean
+          price_reduced_at?: string | null
           province: string
           province_id?: number | null
           published_at?: string | null
@@ -1241,6 +1268,7 @@ export type Database = {
           last_audited_at?: string | null
           last_confirmed_at?: string | null
           lat?: number | null
+          lease_months?: number[] | null
           lgbtq_friendly?: boolean
           lng?: number | null
           location?: string
@@ -1254,7 +1282,9 @@ export type Database = {
           pet_friendly?: boolean
           pet_policy_source_url?: string | null
           pet_policy_verified?: boolean
+          previous_monthly_rent?: number | null
           price_on_request?: boolean
+          price_reduced_at?: string | null
           province?: string
           province_id?: number | null
           published_at?: string | null
@@ -2325,6 +2355,7 @@ export type Database = {
           last_audited_at: string | null
           last_confirmed_at: string | null
           lat: number | null
+          lease_months: number[] | null
           lgbtq_friendly: boolean
           lng: number | null
           location: string
@@ -2338,7 +2369,9 @@ export type Database = {
           pet_friendly: boolean
           pet_policy_source_url: string | null
           pet_policy_verified: boolean
+          previous_monthly_rent: number | null
           price_on_request: boolean
+          price_reduced_at: string | null
           province: string
           province_id: number | null
           published_at: string | null
@@ -2400,6 +2433,7 @@ export type Database = {
           last_audited_at: string | null
           last_confirmed_at: string | null
           lat: number | null
+          lease_months: number[] | null
           lgbtq_friendly: boolean
           lng: number | null
           location: string
@@ -2413,7 +2447,9 @@ export type Database = {
           pet_friendly: boolean
           pet_policy_source_url: string | null
           pet_policy_verified: boolean
+          previous_monthly_rent: number | null
           price_on_request: boolean
+          price_reduced_at: string | null
           province: string
           province_id: number | null
           published_at: string | null

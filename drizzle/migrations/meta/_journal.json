@@ -211,6 +211,13 @@
       "when": 1796026903916,
       "tag": "0029_student_oriented_ux",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796028280779,
+      "tag": "0030_search_filters_budget",
+      "breakpoints": true
     }
   ]
 }

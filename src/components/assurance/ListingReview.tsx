@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ResidencePhoto } from '@/components/ResidencePhoto';
 import { useQuery } from '@tanstack/react-query';
 import { Save, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -20,7 +21,7 @@ export function ListingReview({ listing, busy, run }: { listing: Tables<'listing
     <h3 className="text-xl font-bold">Listing approval</h3>
     <p className="mt-2 text-sm">{listingStatusLabel(listing.approval_status)} · {listing.room_type ?? 'Room type not supplied'} · {listing.beds} rooms · Deposit {listing.deposit_zar ?? 'not supplied'}</p>
     <p className="mt-2 whitespace-pre-wrap text-sm">{listing.description}</p>
-    {listing.image_urls.length > 0 ? <div className="my-4 grid grid-cols-2 gap-3">{listing.image_urls.map((src,i) => <img key={`${src}:${i}`} src={src} alt={`${listing.title} property photo ${i+1}`} width={600} height={400} loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover"/>)}</div> : <p className="my-3 text-sm">No property photographs supplied.</p>}
+    {listing.image_urls.length > 0 ? <div className="my-4 grid grid-cols-2 gap-3">{listing.image_urls.map((src,i) => <ResidencePhoto key={`${src}:${i}`} src={src} alt={`${listing.title} property photo ${i+1}`} width={600} height={400} loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover"/>)}</div> : <p className="my-3 text-sm">No property photographs supplied.</p>}
     <form className="mt-4 space-y-3" onSubmit={e => {
       e.preventDefault(); const f = new FormData(e.currentTarget);
       void run(async () => { const {error} = await supabase.rpc('admin_review_listing',{_listing:listing.id,_status:status,_reason:String(f.get('reason'))}); if(error) throw error; });

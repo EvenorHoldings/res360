@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ResidencePhotoUpload } from '@/components/ResidencePhotoUpload';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { listingCompleteness, PRESET_QUESTIONS, verifiedReady } from '@/lib/landlord';
@@ -37,6 +38,7 @@ export function OwnerTools({ listing, onDone }: { listing: Listing; onDone: (l: 
 
   return <section className="mt-4 space-y-4 rounded-lg border border-photo-line p-4 text-sm" aria-labelledby="owner-tools">
     <h2 id="owner-tools" className="text-lg font-semibold">Your listing</h2>
+    <ResidencePhotoUpload listing={listing} onDone={onDone} />
     <div>
       <p className="font-medium">Listing completeness: {c.percent}% {ready && <span className="ml-2 rounded bg-primary px-2 py-0.5 text-xs text-primary-foreground">Verified-ready</span>}</p>
       <div className="mt-1 h-2 rounded bg-photo-line" role="progressbar" aria-valuenow={c.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Listing completeness"><div className="h-2 rounded bg-brand-gold" style={{ width: `${c.percent}%` }} /></div>

@@ -1,0 +1,1 @@
+- Residence photos use private Storage and stable bucket/path references in image_urls; render them with ResidencePhoto for short-lived RLS-scoped URLs. change_residence_photo enforces ownership and limits atomically; safety evidence remains separate and blocked.

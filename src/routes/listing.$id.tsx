@@ -1,4 +1,5 @@
 import { OwnerTools } from '@/components/OwnerTools';
+import { ResidencePhoto } from '@/components/ResidencePhoto';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { ListingCheckLabels } from '@/components/ListingCheckLabels';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -44,7 +45,7 @@ function ListingPage() {
         ) : (
           <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
             <article className="rounded-[14px] border border-photo-line bg-photo-panel p-6 backdrop-blur-[14px]">
-              {listing.image_urls.length > 0 && <div className="mb-4 grid grid-cols-2 gap-2">{listing.image_urls.slice(0, 4).map((src, i) => <img key={src} src={src} alt={`${listing.title} photo ${i + 1}`} width={600} height={400} loading="lazy" className="aspect-[3/2] w-full rounded-lg object-cover" />)}</div>}
+              {listing.image_urls.length > 0 && <div className="mb-4 grid grid-cols-2 gap-2">{listing.image_urls.map((src, i) => <ResidencePhoto key={src} src={src} alt={`${listing.title} photo ${i + 1}`} width={600} height={400} {...(i === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} className="aspect-[3/2] w-full rounded-lg object-cover" />)}</div>}
               <h1 className="text-3xl">{listing.title}</h1>
               <p className="mt-1">{[listing.suburb, listing.location, listing.province].filter(Boolean).join(', ')}</p>
               {listing.price_on_request?<p className="mt-3 text-lg font-semibold">{PRICE_ON_REQUEST}{listing.source_url&&<> · <a href={listing.source_url} target="_blank" rel="noopener noreferrer" className="underline">Provider page</a></>}</p>:<p className="mt-3 text-2xl font-bold">{zar.format(listing.monthly_rent)} <span className="text-base font-normal">/ month</span></p>}

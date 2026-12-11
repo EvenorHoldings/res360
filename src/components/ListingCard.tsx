@@ -1,4 +1,6 @@
 import { Link } from '@tanstack/react-router';
+import { ResidencePhoto } from '@/components/ResidencePhoto';
+import { storedPhotoPath } from '@/lib/residence-photos';
 import { MapPin, Heart, Share2, Scale, Link2 } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -17,7 +19,7 @@ const CARD_AMENITIES: AmenityKey[] = ['power', 'wifi', 'furnished', 'meals'];
 
 /** `budget` adds a within/over budget line; `distanceFilterOn` hides the "unknown" hint when that filter already guarantees a value. */
 export function ListingCard({ listing, budget, distanceFilterOn = false }: { listing: Listing; budget?: number | null; distanceFilterOn?: boolean }) {
-  const photos = (listing.image_urls ?? []).filter((u) => /^https:\/\//.test(u));
+  const photos = (listing.image_urls ?? []).filter((u) => /^https:\/\//.test(u) || storedPhotoPath(u));
   const over = overBudget(listing, budget);
   const { saved, toggle } = useSaved(listing.id);
   const compare = useCompare();
@@ -36,7 +38,7 @@ export function ListingCard({ listing, budget, distanceFilterOn = false }: { lis
 
   return <article className="flex flex-col overflow-hidden rounded-lg border border-photo-line bg-photo-panel text-left backdrop-blur-[14px]">
     {photos[0] && <Link to="/listing/$id" params={{ id: listing.id }} className="relative block aspect-[16/10] bg-muted">
-      <img src={photos[0]} alt={`Photo of ${listing.title}`} width={640} height={400} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+      <ResidencePhoto src={photos[0]} alt={`Photo of ${listing.title}`} width={640} height={400} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       {photos.length > 1 && <span className="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">1 / {photos.length} photos</span>}
     </Link>}
     <div className="flex flex-1 flex-col p-5">

@@ -75,3 +75,9 @@
 - [ ] Hosts can't yet enter lease length (10/12 months), so that filter returns nothing until the listing form collects it (part 10)
 - [x] Parts 4, 8, 9, 10: saves/lists/share links, compare, enquiries, landlord completeness
 - [ ] Parts 5–6: saved searches + email alerts (needs email sending set up), natural-language chips; enquiry email to hosts (needs email)
+
+## Residence photo phase
+- [x] Private photo storage, owner-only upload/remove, pixel re-encoding, submission follow-up and shared gallery/card/staff display.
+- [ ] Enable residence_photo_uploads after signed-in upload verification; default off per rollout rules.
+- [ ] Signed-in photo upload/removal and viewing request checks; require an authorised test session and enabled photo switch.
+- [ ] Vercel redeploy for live photo controls.

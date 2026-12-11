@@ -40,3 +40,4 @@
 - Student budgets live in public.budget_profiles (own-row RLS); price-reduced badges come from a listings trigger that records previous_monthly_rent; this keeps badges based on real changes.
 - Guest saves/compare (max 3) use localStorage via src/lib/saved-store.ts, merged on sign-in; share tokens resolve via shared_list RPC with listings still read under RLS, so nothing unapproved leaks.
 - Completeness/Verified-ready rules: src/lib/landlord.ts; hosts reply via respond_enquiry; listing_response_hours is null under 3 answers, so no badge without real data.
+

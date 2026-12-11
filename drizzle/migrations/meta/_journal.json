@@ -239,6 +239,20 @@
       "when": 1796028786132,
       "tag": "0033_enquiries_v2_listing_video",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796980067921,
+      "tag": "0034_private_residence_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796980081010,
+      "tag": "0035_photo_upload_switch_access",
+      "breakpoints": true
     }
   ]
 }

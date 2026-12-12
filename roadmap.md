@@ -78,6 +78,7 @@
 
 ## Residence photo phase
 - [x] Private photo storage, owner-only upload/remove, pixel re-encoding, submission follow-up and shared gallery/card/staff display.
-- [ ] Enable residence_photo_uploads after signed-in upload verification; default off per rollout rules.
-- [ ] Signed-in photo upload/removal and viewing request checks; require an authorised test session and enabled photo switch.
+- [x] Signed-in temporary test: pending submission, WebP upload/resizing, owner gallery, removal, and guest invisibility; 18 related tests pass and build is OK. Test residences/photos removed; temporary account expires at turn end.
+- [x] Keep residence_photo_uploads off after verification, per rollout rules; switch state confirmed.
+- [ ] Successful student viewing request and host inbox: waits for a real residence approved by an authorised MFA administrator and separate host/student accounts. Pending-listing request rejection verified; no approval bypass used.
 - [ ] Vercel redeploy for live photo controls.
